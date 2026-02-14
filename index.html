@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Oishiki 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to top right, #ffb6d9, #ffd6ec);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1 {
+  color: #ff2e88;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff2e88;
+  color: white;
+}
+
+#noBtn {
+  background: #ffe6f2;
+  color: #ff2e88;
+  position: relative;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #ff2e88;
+  font-weight: bold;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: rise 5s linear forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Oishiki 💕</h1>
+  <p>Will you be my Valentine? 🥺</p>
+
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😭</button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+// YES BUTTON
+document.getElementById("yesBtn").onclick = function() {
+  document.getElementById("message").innerHTML =
+    "YAYYY Oishiki 💖 You made my heart sooo happy 🥰";
+};
+
+// NO BUTTON MOVES
+document.getElementById("noBtn").onmouseover = function() {
+  const btn = document.getElementById("noBtn");
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 100 - 50;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+};
+
+// FLOATING HEARTS
+setInterval(function() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 5000);
+}, 400);
+</script>
+
+</body>
+</html>
